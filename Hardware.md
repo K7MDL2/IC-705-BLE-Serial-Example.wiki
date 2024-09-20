@@ -27,6 +27,8 @@ Some IO modules and IO/ADC units can handle more than 3.3V on their input.  Cons
 
 ### Hardware Links
 
+Choose among the list of CPU controllers, IO modules and bases that best fit your needs.  There are switches in the code (#defines) to select one or more combos of IO.  The CPU type is automatically defined in most cases.  
+
 ## Controllers
 
 M5Stack CoreS3 SE IoT Controller with w/o Battery Bottom (BT5 LE and mesh, no BT Classic)
