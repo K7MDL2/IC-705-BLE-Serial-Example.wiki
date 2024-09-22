@@ -1,6 +1,6 @@
-Pairing is simple, and will auto-reconnect as long you do not delete the Pairing from the radio.
+Pairing is simple, and will auto-reconnect as long you do not delete the Pairing from the radio.  
 
-To use it, 
+See the SD card Wiki page if you want to use a config.ini file to configure the BT Classic target radio BT address.  Otherwise ensure you have edited the default BT address in the code.  A BLE address does not need to be specified.
 
 1. Open the IC-705 Pairing Reception menu
 2. Reset the M5Stack CPU module
