@@ -2,6 +2,25 @@ The same CI-V band decoder code is reconfigured with #define M5STAMPC3U set to c
 
 The main use case for me is this box will be located at some distance and out of sight, like on the floor in the back seat of my rover truck, and I wanted simple RFI-resistant interconnect cabling to my CI-V decoder/display located on my IC-705 radio mounted at the front seat.  Attached to the Xvtr box are high power amps for each band with dedicated PTT for each amp.  If it was not remote located, then you could mount the display unit in or on top of the Xvtr box and have very short interconnect (just inches).  There is a small OLED display on the XVTR box to show some basic status - band, RX/TX, voltage, current, and if the active band is a Xvtr band or not.
 
+The radio side display and transverter controller
+
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024 M5Core2 Radio side - BT connected](https://github.com/user-attachments/assets/eff5cabc-cc4b-4c8a-9a5e-1fe98b4f337a)
+
+The transverter box withe radio side controller sitting on top for testing (normally next to the radio).
+
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024 - Top View Front](https://github.com/user-attachments/assets/a11637ae-9d5e-443c-9cf6-9d8baa81a8a6)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024 - Top View](https://github.com/user-attachments/assets/0b165157-4252-47c2-8460-f9eacc077289)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024 - Back View](https://github.com/user-attachments/assets/677bb74a-3c17-4cbb-909c-17430b512aab)
+
+The box local display screen pages.  The display will be surface mounted in a 3D printed bezel later
+
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  - voltage](https://github.com/user-attachments/assets/af284b4a-5d5a-4bbb-94bf-2cd18d1c9720)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  -TX and Xvtr icons ON](https://github.com/user-attachments/assets/50b6cc9d-72d8-4415-b2bc-87cb0d5b7670)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  -  Xvtr icons ON](https://github.com/user-attachments/assets/87d310d1-c300-4473-b8b9-3d84ab9d5cba)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  - Band](https://github.com/user-attachments/assets/e1d646b8-dc19-4304-81eb-461526584f10)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  - current](https://github.com/user-attachments/assets/eb0c4ec1-af75-4cdb-8041-74698576a184)
+![K7MDL IC-705 3-Band Transverter Box - Dec 2024  - voltage -TX icon on](https://github.com/user-attachments/assets/be7a4cfe-7f3c-49db-acc6-4aa44b7bfcf2)
+
 This box (XvtrBox for short) is targeted at the IC-705 to add 222, 902/903, and 1296 bands that the radio lacks.  I am using the latest UR3LM transverter boards which feature optional 10Mhz external reference.  The 903 and 222 use 28Mhz IF, and 1296 uses 144Mhz IF.  All IF drive levels are around 0dBm.  I use my IC-705 BT CI-V band decoder to convert CI-V frequency to BCD band decoder wire outputs that close to ground.  This is the same way that many radios like some Yaesu, Kenwood, and Elecraft radios work.  
 
 There is no reason this box cannot be used to compliment popular multiband radios like the IC-9700, IC-9100, IC-7100, IC-706. The Icom radios lack BCD outputs so a CI-V decoder is required to break out the band indication and to break out PTT for amps dedicated to each band, or switch antennas.  My CI-V decoder has transverter focused features (all ham bands up to 122Ghz are predefined) to restore the settings to each Xvtr IF band and the last used non-Xvtr band, and displays the correct band dial frequency for the Xvtr bands.  A simple button push switches the Xvtr bands on and off.  For example, 902 uses 28Mhz IF, 903 uses 29Mhz IF, 1296 is 144 IF, and 222 is 28Mhz IF.
