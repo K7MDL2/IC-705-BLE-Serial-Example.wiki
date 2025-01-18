@@ -1,10 +1,13 @@
 17 January 2025
 
-I ordered a 50W 200-300W amp off AliExpress. A lot of these target the jammer market and come with a NE555 chip sweeping a VCO over some range of frequencies.  In jammer config the VCO is active and there is no input SMA connector. Some come with the VCC removed, or at least disabled (no output cap, maybe no power to the VCO). and an input SMA connector installed.   Some adds show limited info for a range of frequencies, even though you are only buying one amp that covers one the ranges.  The ad may have a correct title, but the details are cloned from a different band.  My 900Mhz amp had details for 2.4G WiFi.
+I ordered a 50W 200-300MHz amp off AliExpress. Most of these target the jammer market and come with a NE555 chip sweeping a VCO over some range of frequencies.  In jammer config the VCO is active and there is no input SMA connector. Some come with the VCC removed, or at least disabled (no output cap, maybe no power to the VCO). and an input SMA connector installed.   Some adds show limited info for a range of frequencies, even though you are only buying one amp that covers one the ranges.  The ad may have a correct title, but the details are cloned from a different band.  My 900Mhz amp had details for 2.4G WiFi.
 
-To run a VCO they need to accommodate around 0 to 10dBm drive so these have a lot of gain compared to most amateur market amps.  40 to 46dB gain for the 50W category.  Most of these size amps run on 28V, the ones I have mostly use discontinued and/or active NXP parts. A MMIC type 1st stage, a 4W drive 2nd stage, then the final. They come in very compact milled boxes and require a heat sink.  Some have just GND and V+, others have a 3rd wire for Ven.  This takes 5VDC and turns on the amp, a small LED will turn on inside.
+To run a VCO they need to accommodate around 0 to 10dBm drive so these have a lot of gain compared to most amateur market amps.  40 to 46dB gain for the 50W category.  Most of these size amps run on 28V, the ones I have mostly use discontinued and/or active NXP parts. A MMIC type 1st stage, a 4W drive 2nd stage, then the final. They come in very compact milled boxes and require a heat sink.  Some have just GND and V+, others have a 3rd wire for PA_En.  The PA enable takes 5VDC and turns on the amp, a small LED will turn on inside.
 
 This 222MHz amp I thought would have the input SMA installed, VCO disable or removed like the other 3 similar amps I received.  Nope.  I bench tested it with a wattmeter and spectrum analyzer and it puts out 40W at 24V and 50W at 28V and sweep the whole segment 200-300MHz.  There is another emission at 380-420 MHz or so.  
+
+![image](https://github.com/user-attachments/assets/1becccc3-6d8c-45c4-87b1-3b2930d08138)
+
 
 To use this amp it requires some drilling and tapping for the SMA connector, VCO removal, soldering in a 0603 5pF cap.
 
