@@ -123,14 +123,10 @@ Our 222 signal is at 47dBm. Making that our refence point of 0
 
 | Fundamental @ 222 |2nd @ 444 | 3rd @ 666 | 4th @ 888 | 5th @ 1110 | 6th = 1332 |
 | --- | --- | --- | --- | --- | --- |
-
-Next up is to measure amplifier linearity.  That will take some more work to properly setup.  I can use my HL2 (SDR low level output and Thetis SDR app to generate a two-tone signal at 28Mhz IF into the 222 Xvtr.  But first I have to attenuate the 8W down o 10-15dBm.  At idle there is no current draw suggesting it is set up for Class C operation. There is a pot that when turned the idle current goes up but the power out and current draw drop significantly.  At some settings I can adjust the drive level so the 2nd harmonic drops way down while the 3rd stays about the same.  Increasing the drive causes output to fall off around this point.   Need to do a Pin/Pout plot.   Much left to test and adjust still.
-
-
-
-
 | 0db | -17dB | -29dB | -37dB | -52dB | -42dB |
 
 Cannot see 7th or higher harmonics.
 
 Not pretty. Since this was designed to be a jamming amp I am sure they did not care about harmonics, the more the better for them.   This will need some serious filtering.  Maybe a diplexer type where all that harmonic energy is routing into a dummy load instead of reflected back to the amp or burned as heat in the LPF components.  Hopefully it can be made small enough to fit inside my box.
+
+Next up is to measure amplifier linearity.  That will take some more work to properly setup.  I can use my HL2 (SDR low level output and Thetis SDR app to generate a two-tone signal at 28Mhz IF into the 222 Xvtr.  But first I have to attenuate the 8W down o 10-15dBm.  At idle there is no current draw suggesting it is set up for Class C operation. There is a pot that when turned the idle current goes up but the power out and current draw drop significantly.  At some settings I can adjust the drive level so the 2nd harmonic drops way down while the 3rd stays about the same.  Increasing the drive causes output to fall off around this point.   Need to do a Pin/Pout plot.   Much left to test and adjust still.
