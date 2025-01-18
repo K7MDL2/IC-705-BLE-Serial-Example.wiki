@@ -106,6 +106,27 @@ At this point I put on new heat sink grease over the whole bottom (not too much)
 
 I put it on the bench into a dummy load and wattmeter again.  I initially used a 100pF input coupling cap but only got 30W out.  It was very touchy, possibly ancient HP sig gen output switch getting flaky or a bad cable.  Wiggled cables, put my finger around the input, put the lid on, messed with the slug, not much change except when I move my arms around the box.   Maybe oscillation with 35-40dB gain here, but don't think so. I replaced the input cap with a 5.0pF and replaced the input test cable.  Now it got 42W with the 50W slug.  Not the 50W I measured before, same slug and output cable.  This wattmeter has a push switch for peak reading and after toggling it I got >50W out in normal mode.  Problem solved.
 
-Next up is spectrum analyzer tests and evaluate the need for an output Low Pass Filter.
+Next up is spectrum analyzer tests and evaluate the need for an output Low Pass Filter.   First is the baseline, amp off.  Looking at a 1800MHz wide spectrum. SA center set to 1000MHz. 30dB external attenuator and 30dB internal attenuation set.
+47dBm out into a 30dB 100W attenuator leaves 17dBm at the input of the SA.  Using a HP 8640B signal generator at 15dBm out at 222.1MHz.  50W out, 28V, and 2.2A.
+
+Here is our baseline, amp off. Pretty quiet.
+![image](https://github.com/user-attachments/assets/0c92d552-38a8-499f-a3d2-0df38bed707c)
+
+Now turn on the amp
+
+![image](https://github.com/user-attachments/assets/2e616ad1-690f-4970-a92a-68f81fb20b64)
+
+Our 222 signal is at 47dBm. harmonics are at 
+2nd = -17dB
+3rd = -29dB
+4th = -37dB
+5th = -52dB
+6th = -42dB
+cannot see 7th or higher harmonics.
+
+Not pretty. Since this was designed to be a jamming amp I am sure they did not care about harmonics, the more the better for them.   This will need some serious filtering.  Maybe a diplexer type where all that harmonic energy is routing into a dummy load instead of reflected back to the amp or burned as heat in the LPF components.  Hopefully it can be made small enough to fit inside my box.
+
+
+
 
 
