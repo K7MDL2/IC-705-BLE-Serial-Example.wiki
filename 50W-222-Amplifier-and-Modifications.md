@@ -116,13 +116,19 @@ Now turn on the amp
 
 ![image](https://github.com/user-attachments/assets/2e616ad1-690f-4970-a92a-68f81fb20b64)
 
-Our 222 signal is at 47dBm. harmonics are at 
-2nd = -17dB
-3rd = -29dB
-4th = -37dB
-5th = -52dB
-6th = -42dB
-cannot see 7th or higher harmonics.
+|Our 222 signal is at 47dBm. harmonics are at |
+
+|2nd = -17dB|
+|  |
+|3rd = -29dB|
+|  |
+|4th = -37dB|
+
+|5th = -52dB|
+
+|6th = -42dB|
+
+|cannot see 7th or higher harmonics.|
 
 Not pretty. Since this was designed to be a jamming amp I am sure they did not care about harmonics, the more the better for them.   This will need some serious filtering.  Maybe a diplexer type where all that harmonic energy is routing into a dummy load instead of reflected back to the amp or burned as heat in the LPF components.  Hopefully it can be made small enough to fit inside my box.
 
