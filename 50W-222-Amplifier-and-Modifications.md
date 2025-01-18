@@ -47,7 +47,7 @@ I desoldered the 3 pins holding the NE555 board.  The V0204-10 VCO is below, it 
 
 This unit was advertised as a differentiator to have an RF output isolator which I wanted.  You can see here it that it is not installed.
 
-I soldered a piece of wire to the non-existent isolator 50ohm load solder pad.  This gives you something to help lift the PCB out of the case.  It will be stuck down by the heat sink grease.  I used the wires and NE55 board at the other end to slowly break it loose from the case.
+I soldered a piece of wire to the non-existent isolator 50ohm load solder pad.  This gives you something to help lift the PCB out of the case.  It will be stuck down by the heat sink grease.  I used the wires and NE555 board at the other end to slowly break it loose from the case.
 
 ![20250117_141904](https://github.com/user-attachments/assets/d4adbd99-fbe0-4254-91db-2c062d6de5aa)
 
@@ -57,7 +57,7 @@ Out of the case!
 
 ![20250117_142204](https://github.com/user-attachments/assets/0e151597-bdf8-41bb-83fa-8338b7948541)
 
-Now to size up where to install the input SMA connector.  You could put it high or to a side and run a small jumper wire from the center pin to the PCB input trace.  The SMA mounting holes are 1/4" radius from the center pin. Cannot use the M3 and it is too far to the left anyway.  Cannot restrict the wire holes.  Maybe a feedthrough cap can fit in a M3 hole?  If you horizontal mount the 2 pin version, the right side hole will hit the lid screw located there.  I decided to do the diagonal mount like the output has.
+Now to size up where to install the input SMA connector.  You could put it high or to a side and run a small jumper wire from the center pin to the PCB input trace.  The SMA mounting holes are 1/4" radius from the center pin. Cannot use the M3 and it is too far to the left anyway.  Cannot restrict the wire holes.  Maybe a feedthrough cap can fit in a M3 hole?  If you horizontal mount the 2-hole flange version, the right-side hole will hit the lid screw located there.  I decided to do the diagonal mount like the output has.
 
 ![20250117_142448](https://github.com/user-attachments/assets/aa03d37b-2947-4969-97cd-33b734baa9d6)
 
