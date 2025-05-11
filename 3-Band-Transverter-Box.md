@@ -2,7 +2,11 @@ The same CI-V band decoder code is reconfigured with #define M5STAMPC3U set to c
 
 The main use case for me is this box will be located at some distance and out of sight, like on the floor in the back seat of my rover truck, and I wanted simple RFI-resistant interconnect cabling to my CI-V decoder/display located on my IC-705 radio mounted at the front seat.  Attached to the Xvtr box are high power amps for each band with dedicated PTT for each amp.  If it was not remote located, then you could mount the display unit in or on top of the Xvtr box and have very short interconnect (just inches).  There is a small OLED display on the XVTR box to show some basic status - band, RX/TX, voltage, current, and if the active band is a Xvtr band or not.
 
-The radio side display and transverter controller
+The radio side display and transverter controller pics.  The first 2 are from 11 May 2025 using the PLC proto module.  The older pics use the 4-In/8-Out IO module and/or the 4-Relay modules.   The 128x32 i2c OLED is in a 3D printed surface mount bezel.
+
+![20250511_012008](https://github.com/user-attachments/assets/c428a5b1-6411-41b7-9e51-fd5c5dfff4e7)
+
+![20250511_012041](https://github.com/user-attachments/assets/d6590158-4739-43f7-b155-fca4e612fabb)
 
 ![K7MDL IC-705 3-Band Transverter Box - Dec 2024 M5Core2 Radio side - BT connected](https://github.com/user-attachments/assets/eff5cabc-cc4b-4c8a-9a5e-1fe98b4f337a)
 
