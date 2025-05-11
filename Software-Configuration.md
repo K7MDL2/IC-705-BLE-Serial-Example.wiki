@@ -11,6 +11,9 @@ This page lists the main user configuration parameters.  Several hardware combin
 
 The code will automatically determine the CPU models listed and set the right environment as things like display formatting, hardware addresses, IO pin assignments, and touch button methods are unique.   Most of the settings are located in the M5Stack_CI_V_Band_Decoder.h file.  For a few that do not, the file location will be specified near the setting listed.  The M5StampC3U must be specified manually.
 
+### #define RADIO_ADDR IC705
+This should be set to IC705 since it only communicates to the radio via BT and only the IC-705 has BT for CI-V.  The config is therefore optimized for the 705 including the default transverter bands (222, 902/903 and 1296).  Bands are predefined to 122GHz and it is not much effort to configure other bands.
+
 ### #define CLEAN_SD_DB_FILE   
 // used when the data structure has changed, force an overwrite with default data
 This forces the stored configuration to be overwritten on each bootup.  This is to be used at least once after any changed to the data structures during development.  Normally you leave this commented out so config changes are saved on the SD card (if it exists).
@@ -24,8 +27,10 @@ Set this when sending the code down to the M5StampC3U embedded on the 3-band tra
 
 ### #define XVBOX 
 // set some data config specific to usage with the 705 transverter box
-
 This configures the radio side controller (A M5Corexx module) to send 3-wire BCD band info and PTT on specific digital IO module pins.  The XVBox itself (M5StampC3U) is configured to read exactly those pins.
+
+### #define XVBOX_PLCC
+Use PLCC module with ULN2803A instead of otehr IO device such as 4-In/8-Out module for 3 BCD + 1 PTT and 1 PTT in
 
 ### uint8_t bd_address[7] = { 0x30, 0x31, 0x7d, 0xBA, 0x44, 0xF9, 0x00 };  // Mike's 705
 BT classic address for your IC-705.  Edit the config.ini file on a SD card (M5Corexx modules only have SD cards)
@@ -78,6 +83,9 @@ Most config items are described well enough in their own comments.
 ### #define POLL_RADIO_SPLIT 3102 
 // poll radio for split status
 
+### #define POLL_RADIO_RFPWR 1713 
+// poll radio for RF power for active band (real or xvtr)
+
 None of the following apply to the M5StampC3U as used in the 705 Transverter project
 Choose the combination needed.  Note that at least one comm service must be enabled.
 
@@ -122,3 +130,5 @@ Choose the combination needed.  Note that at least one comm service must be enab
 #endif
 PC Pass through is intended act as a Radio BT serial to PC USB bridge.  The single USB serial channel cannot have debug traffic if a PC is to talk to the radio for CAT control.  This is not fully functional yet.  You can turn off #define DEBUG in the debugprint.h file and that should shut off (hopefully) all non-CI-V traffic.  However, the controller polls the radio for radio settings and frequency and an app like WSJT-X gets thoroughly confused by unsolicited messages it is not programmed to deal with.
 
+### #define DBG_TO_LCD  
+Used to print frequency and CI-V commands to the LCD to debug PC Passthrough
