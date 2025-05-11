@@ -1,4 +1,4 @@
-### Updated 27 Dec 2024
+### Updated 11 May 2025
 ============================================
 
 This page lists the main user configuration parameters.  Several hardware combinations are possible requiring a way to enable resources as appropriate.  CPU modules are form MtStack.com.  The following models have been used and tested along with various combinations of IO and BT modes.  Most of my development is on the M5Core2 since it has BT 4.2 which supports both BLE and BT Classic and it has dedicated touch buttons with good response.
