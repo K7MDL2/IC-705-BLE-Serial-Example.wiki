@@ -1,5 +1,8 @@
 In the ideal world I would have a generic mechanism like a config file to plug in a band and have the right stuff show up in the right places.  Maybe later.  A request came in to replace the existing 222 and 902 bands I had configured with 10G AND 24G Xvtr bands.  Below is the guidance I provided.
 
+![1000022231](https://github.com/user-attachments/assets/c94ea136-42ce-4b1d-b262-d7ed31a0a43c)
+![1000022232](https://github.com/user-attachments/assets/cc39b15d-3448-432a-9087-7e3de8710702)
+
 The best way is to use the predefined bands and replace button band assignments which occur in a few places.  The band table is searched lowest record to highest record for band edges so you do not want to alter it.
 
 These 2 new bands already exist in the bands table and are enumerated as 
