@@ -18,7 +18,7 @@ has predefined bands for 0 to 122GHz.  Some are arranged to match the IC-705 hen
 
 The XVBOX sections contain config assignments (like buttons and wired input patterns) for 222, 902/3 and 1296 Xvtr bands and use an alternate LO value of 28MHz IF for 902/3 to match my Xvtr vs the standard 144 that most 33cm Xvtrs use. 
 
-Here is a section of the bands table for example showing the different LO for my 33cm band:
+Here is a section of the bands table for example showing the different LO (4th column, 874Mhz LO for my 28Mhz IF) for my 33cm band:
 
     { "Air", 118000000, 137000000, 0, 119200000, 2, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BANDAIR },               // AIR
     { "2M", 144000000, 148000000, 0, 144200000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND144 },                // 2m
