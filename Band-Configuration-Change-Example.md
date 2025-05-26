@@ -24,9 +24,9 @@ Here is a section of the bands table for example showing the different LO (4th c
     { "2M", 144000000, 148000000, 0, 144200000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND144 },                // 2m
     { "1.25M", 222000000, 225000000, 194000000, 222100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND222 },     // 222 with 28Mhz LO
     { "70cm", 430000000, 450000000, 0, 432100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND432 },              // 430/440  No LO
-    #ifdef XVBOX // for 705 transverter box, using 28Mhz IF for 903, 50Mhz for 1296, 28 for 222.  
+    #ifdef XVBOX // for 705 transverter box, using 28Mhz IF 902  
       { "33cm", 902000000, 928000000, 874000000, 903100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND902 },      // 902 with 28Mhz LO  
-    #else  // typical usage 144 IF for 902, 144 IF for 1296
+    #else  // typical usage 144 IF for 902
       { "33cm", 902000000, 928000000, 758000000, 903100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND902 },      // 902  with 144Mhz LO
     #endif
     { "23cm", 1240000000, 1300000000, 1152000000, 1296100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND1296 },  // 1296Mhz with 144Mhz LO
