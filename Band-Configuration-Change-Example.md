@@ -92,7 +92,7 @@ There are 3 buttons and here is where you assign any band you like.  Still using
        #else
         …
 
-band_Selector() passes the input pattern as if it was detected by wired input.   3cm is passing 3 (0011) and 2G is passing 5 (0101).  The 2nd argument says if it was an external input or local.  External = True is for PC CAT command source.  False is for local button or wired inputs.
+band_Selector() passes the input pattern as if it was detected by wired input.   10GHz(3cm) is passing the value of 3 (0011) and 24GHz is passing 5 (0101).  The 2nd argument says if it was an external input or local with True for PC CAT command source.  False is for local button or wired inputs.
 
 The function:   
 
@@ -103,12 +103,12 @@ searches for a pattern match against bands[_input_band].InputMap value for each 
 
     for (_input_band = 0; _input_band < NUM_OF_BANDS; _input_band++) {
       //DPRINTF("Input search index = "); DPRINTLN(_input_band);
-      //DPRINTF("Band Map Value = "); DPRINT(bands[_input_band].InputMap);
-      //DPRINTF("    Input Band Value = "); DPRINTLN(_input_band);
+      //DPRINTF("    Band Map Value = "); DPRINT(bands[_input_band].InputMap);
+      //DPRINTF("    Input Band Value = "); DPRINTLN(_band_input_pattern);
       if (bands[_input_band].InputMap == _band_input_pattern) {
      …
 
-InputMap is the last value in each row of the bands table, here are predefined rows for 10 and 24G bands:
+InputMap is the last value in each row of the 'bands[]' table.  Here are predefined rows for 10 and 24GHz bands:
 
     { "3cm", 10000000000, 10500000000, 0, 10368100000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND10G },         // 10GHz
     { "24G", 24000000000, 24002000000, 0, 24031000000, 1, 1, 0, 1, 0, 0, 0, 25, DECODE_INPUT_BAND24G },         // 24GHz
@@ -129,9 +129,9 @@ And
 
 Looking at this as if you have a wired BCD input pattern that indicates a band, the goal is to have a unique pattern for each band of interest.  The first match found is used.  I had '3' for 222 and '5' for 902 and they are unique in the list guaranteeing a unique match.
 
-If an input == 1, the first match found is #define  DECODE_INPUT_BANDAM  and the outputs will be set for that band.
+If an input == 1, the first match found is #define  DECODE_INPUT_BANDAM  (not shown above) and the outputs will be set for that band.
 
-If you are not using wired band inputs to the M5 (external switch for example), just using the buttons or PC input, then the actual value has no matter as long as they are unique for the bands you want.  You can change the decode input pattern to get 5 and 3 to match to the right bands, 10 and 24G… Taking the above and modifying it
+If you are not using wired band inputs to the M5 (such as an external manual band select switch for example), just using the buttons or PC input methods, then the actual value has no matter as long as they are unique for the bands you want.  You can change the decode input pattern to get 3 and 5 to match to the right bands, 10 and 24G… Taking the above and modifying it
 
     #define DECODE_INPUT_BAND6M       (0x01)    //6M
     #define DECODE_INPUT_BAND144      (0x02)    //2M
@@ -140,7 +140,7 @@ If you are not using wired band inputs to the M5 (external switch for example), 
     #define DECODE_INPUT_BAND902      (0x01)    //902  changed from 5 to 1
     #define DECODE_INPUT_BAND1296     (0x06)    //1296
 
-And 
+    And 
 
     #define DECODE_INPUT_BAND10G      (0x03)    //10.368.1G   changed from 1 to 3
     #define DECODE_INPUT_BAND24G      (0x05)    //24.192G     changed from 1 to 5
@@ -150,10 +150,10 @@ Or you could leave all as it was and just change 10 and 24G
     #define DECODE_INPUT_BAND10G      (0x07)    //10.368.1G   7 is unique
     #define DECODE_INPUT_BAND24G      (0x08)    //24.192G     8 is unique
 
- Then change the pattern passed in the BtnA and BtnB
+    Then change the pattern passed in the BtnA and BtnB
 
-     band_Selector(3, false);  to band_Selector(7, false);
-     band_Selector(5, false);  to band_Selector(8, false);
+    band_Selector(3, false);  to band_Selector(7, false);
+    band_Selector(5, false);  to band_Selector(8, false);
 
 If just using the buttons then 7 and 8 are unique values in the list and will result in 10G or 24G bands becoming active when matched.  This may seem a bit round-about.  The decoder was designed as a wired input with buttons only cycling through the large number of bands that could be active.  Later when I only needed 3 xvtr bands, it was easiest to just emulate the wired input to leverage the band input matching logic.  One could simply reference the row in the band table directly but that would mean new code to translate that and I was lazy 😊.
 
@@ -169,7 +169,7 @@ You would change to
 
 All the above is about getting the band selected.  The last step is to specify what you want for outputs for each band.  This is in Decoder .h and is simpler.  Adjust the output pattern for each band.  They can be the same or unique, what ever you need.  
 
-For band select outputs with BCD pattern on selected VHF+ bands I have these as default. By choice I have them matching the input pattern.
+For band select outputs with BCD pattern on selected VHF+ bands I have these as default. By choice I have them matching the input pattern.  I am using 4 outputs, 3 for BAND, 1 for PTT, so the BAND output pattern values must be limited to 0-7 (lowest 3 bit positions).
    
     #define DECODE_BAND6M       (0x0001)    //6M
     #define DECODE_BAND144      (0x0002)    //2M
@@ -187,7 +187,7 @@ For 10G and 24Gbands you might make them the same as 222 and 902 were, but they 
     #define DECODE_BAND10G      (0x0003)    //10.368.1G
     #define DECODE_BAND24G      (0x0005)    //24.192G
 
-For PTT the value 8 is used for a single PTT output on any band, here 8 is the 4th bit.  The 3 lower bits are band outputs.
+For PTT the value 8 is used for a single PTT output active for any band. '8' is the 4th bit position.  The 3 lower bit positions are band outputs so set to 0.  8 is b'1000'.
 
     #define DECODE_BAND10G_PTT      (0x0008)    //10.368.1G_PTT
     #define DECODE_BAND24G_PTT      (0x0008)    //24.192G_PTT
