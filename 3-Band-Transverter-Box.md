@@ -61,6 +61,6 @@ The 903 and 1296 RF T/R relays are fail-safe 12V SMA switches with single TTL lo
 
 One idea I might do is use 12V voltage from the radio side controller to activate a relay in in series with the 12V front panel power switch.  This way the box will power on and off automatically as long as the front panel switch is also on.
 
-
+As of Sept 2025, I have used the Xvtr box and IC-705 for 2 VHF contests.  It has worked very well with one exception, now solved.  I had reports of reverb-like audio distortion on SSB on 222Mhz. FM and CW was OK and listening on a 2nd receiver it was clean on single tone like WSJT-X tune.   I tracked it down to 222 RF coupling into the 10MHz reference input to the 222 Xvtr board.  If the front panel was removed 1" the problem went away.  The RF was coupling through the front panel metal when it pushed up against the RG-316 10Mhz coax.  A small snap-on ferrite near the Xvtr connector solved that.  I also moved the 12V supply wires away from the PA section of the Xvtr board.  All good now it seems.
 
 
